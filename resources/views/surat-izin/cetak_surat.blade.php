@@ -214,7 +214,7 @@
             </div>
 
             <div class="table-container">
-                @if (is_null($data->AnggotaKeluarga[0]['nama']))
+                @if (empty($data->AnggotaKeluarga) || empty($data->AnggotaKeluarga[0]['nama'] ?? null))
 
                     <table class="table-solid" width="100%">
                         <thead>
@@ -235,8 +235,12 @@
                                 <td style="text-align: center;">&nbsp;</td>
                                 <td style="text-align: center;">&nbsp;</td>
 
-                                <td style="text-align: justify;" rowspan="" style="vertical-align: top;">
-                                    &nbsp;
+                                <td style="text-align: justify; vertical-align: top;">
+                                    @if (filled($data->Keterangan))
+                                        {{ $data->Keterangan }}
+                                    @else
+                                        &nbsp;
+                                    @endif
                                 </td>
 
                             </tr>
