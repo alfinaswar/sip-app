@@ -368,6 +368,21 @@
                 textarea.style.display = 'none';
                 textarea.parentNode.insertBefore(editor, textarea);
 
+                editor.addEventListener('paste', function (e) {
+                    e.preventDefault();
+                    var text = (e.clipboardData || window.clipboardData).getData('text/plain');
+                    if (document.queryCommandSupported && document.queryCommandSupported('insertText')) {
+                        document.execCommand('insertText', false, text);
+                    } else {
+                        var selection = window.getSelection();
+                        if (selection.rangeCount) {
+                            selection.deleteContents();
+                            selection.getRangeAt(0).insertNode(document.createTextNode(text));
+                            selection.collapseToEnd();
+                        }
+                    }
+                });
+
                 textarea.form.addEventListener('submit', function () {
                     textarea.value = editor.innerHTML;
                 });

@@ -135,6 +135,13 @@
                                 </a>
                             </li>
                         @endcan
+                        <li class="nav-item">
+                            <a href="{{ route('drive.index') }}"
+                                class="nav-link {{ request()->routeIs('drive.*') ? 'active' : '' }}">
+                                <i class="nav-icon fas fa-hdd"></i>
+                                <p>Drive Arsip</p>
+                            </a>
+                        </li>
                         @canany(['master-data.view', 'master-data.manage'])
                             @php
                                 $isMasterRoute = request()->routeIs('master-data.*');

@@ -44,6 +44,12 @@ return [
             'throw' => false,
         ],
 
+        'drive' => [
+            'driver' => 'local',
+            'root' => env('DRIVE_ROOT_PATH', storage_path('app/drive')),
+            'throw' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

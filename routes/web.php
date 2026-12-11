@@ -17,7 +17,7 @@ Route::get('/', function () {
     return view('auth.login');
 });
 
-Auth::routes();
+Auth::routes(['register' => false]);
 Route::resource('surat-izin', App\Http\Controllers\SuratIzinController::class);
 Route::resource('surat-izin-history', App\Http\Controllers\RiwayatUpdateController::class);
 Route::get('/surat-datatable', [App\Http\Controllers\SuratIzinController::class, 'datatable'])->name('datatable');
@@ -30,6 +30,20 @@ Route::POST('/surat/import-excel', [App\Http\Controllers\SuratIzinController::cl
 Route::get('/surat/export-pdf', [App\Http\Controllers\SuratIzinController::class, 'exportPdf'])->name('exportPdf');
 Route::get('/surat/export-excel-history', [App\Http\Controllers\SuratIzinController::class, 'exportExcelHistory'])->name('exportExcelHistory');
 Route::get('/surat/export-pdf-history', [App\Http\Controllers\SuratIzinController::class, 'exportPdfHistory'])->name('exportPdfHistory');
+
+Route::middleware('auth')->prefix('drive')->name('drive.')->group(function () {
+    Route::get('/', [App\Http\Controllers\DriveController::class, 'index'])->name('index');
+    Route::get('/list', [App\Http\Controllers\DriveController::class, 'list'])->name('list');
+    Route::get('/folders', [App\Http\Controllers\DriveController::class, 'folders'])->name('folders');
+    Route::post('/folder', [App\Http\Controllers\DriveController::class, 'createFolder'])->name('folder.create');
+    Route::post('/upload', [App\Http\Controllers\DriveController::class, 'upload'])->name('upload');
+    Route::patch('/rename', [App\Http\Controllers\DriveController::class, 'rename'])->name('rename');
+    Route::patch('/move', [App\Http\Controllers\DriveController::class, 'move'])->name('move');
+    Route::delete('/delete', [App\Http\Controllers\DriveController::class, 'delete'])->name('delete');
+    Route::get('/download', [App\Http\Controllers\DriveController::class, 'download'])->name('download');
+    Route::post('/download-bulk', [App\Http\Controllers\DriveController::class, 'downloadBulk'])->name('download.bulk');
+    Route::get('/preview', [App\Http\Controllers\DriveController::class, 'preview'])->name('preview');
+});
 
 Route::middleware('auth')->prefix('data-master')->name('master-data.')->group(function () {
     Route::get('/{tab?}', [App\Http\Controllers\MasterDataController::class, 'index'])
