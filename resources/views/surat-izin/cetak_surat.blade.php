@@ -146,10 +146,20 @@
                         <td>{{ $data->Nama }}</td>
                     </tr>
                     <tr>
-                        <td style="text-align: right;">2.</td>
-                        <td>&nbsp;Pangkat/Gol</td>
-                        <td>:</td>
-                        <td>{{ $data->Pangkat }}</td>
+                        <td style="text-align: right; vertical-align: top;">2.</td>
+                        <td style="vertical-align: top;">&nbsp;Pangkat/Gol</td>
+                        <td style="vertical-align: top;">:</td>
+                        <td style="padding: 0;">
+                            <table style="width: 100%; border-collapse: collapse; line-height: 20px;">
+                                <tr>
+                                    <td style="padding: 0; width: 35%; vertical-align: top;">{{ $data->Pangkat }}</td>
+                                    <td style="padding: 0 4px 0 12px; white-space: nowrap; vertical-align: top;">Korps :</td>
+                                    <td style="padding: 0; white-space: nowrap; vertical-align: top;">{{ $data->Korps }}</td>
+                                    <td style="padding: 0 4px 0 16px; white-space: nowrap; vertical-align: top;">NRP/NIP :</td>
+                                    <td style="padding: 0; white-space: nowrap; vertical-align: top;">{{ $data->NRPNIP }}</td>
+                                </tr>
+                            </table>
+                        </td>
                     </tr>
                     <tr>
                         <td style="text-align: right;">3.</td>
@@ -182,26 +192,6 @@
                         <td>{{ $data->Status }}</td>
                     </tr>
                 </table>
-                <!-- Floating box untuk Korps dan NRP/NIP, bisa diposisikan di mana saja dengan drag (jika ingin interaktif, perlu JS tambahan) -->
-                <div id="floating-korps-nrp"
-                    style="position: absolute; top: 395px; left: 450px; padding: 10px 20px;  z-index: 1000;">
-                    <table border-collapse: collapse;">
-                        <tr>
-                            <td style="width: 40px;">Korps</td>
-                            <td style="width: 12px;">:</td>
-                            <td style="width: 10px;">{{ $data->Korps }}</td>
-                            <td style="width: 20px;"></td> <!-- Jarak tambahan antara Korps dan NRP/NIP -->
-                            <td style="width: 60px;">NRP/NIP</td>
-                            <td style="width: 12px;">:</td>
-                            <td style="width: 120px;">{{ $data->NRPNIP }}</td>
-                        </tr>
-                    </table>
-                </div>
-                <!--
-                    Catatan:
-                    - Ubah nilai 'top' dan 'left' pada style div di atas untuk memindahkan posisi floating box sesuai kebutuhan.
-                    - Jika ingin bisa drag & drop, tambahkan script JS drag and drop.
-                -->
 
                 <table style="margin-left: 6px;">
                     <tr>
